@@ -1,0 +1,367 @@
+# Configuration
+
+All settings are in one section of `weewx.conf`.
+
+## A complete example
+
+```ini
+[Station]
+    station_type = UltimatePush
+
+[UltimatePush]
+    driver = user.ultimatepush.driver
+
+    # Where to listen.
+    address = 0.0.0.0
+    port = 8000
+
+    # Which protocols to listen for. 'auto' is every one that posts.
+    protocols = auto
+
+    # Accept this path only. Anything else receives a 404.
+    path = /a8f3c1e0/report
+
+    # What to do with a field the driver does not know yet.
+    infer_unknown = series
+
+    # How the station is named in reports.
+    model = HP2561AE Pro
+
+    [[field_map_extensions]]
+        # Fields the driver will not place on its own.
+        tf_ch1 = soilTemp5          # WN34S, spike in the raised bed
+        tf_ch2 = extraTemp10        # WN34L, silicone lead in the pool
+        tf_batt1 = wn34_ch1_batt
+        tf_batt2 = wn34_ch2_batt
+        soil_ec_temp1 = soilTemp1   # WH52, 10 cm deep
+        lightning_time = lightning_time
+```
+
+## Listener options
+
+These are passed to `weewx.listener` and behave the same for every driver that uses it.
+With WeatherFlow enabled, `address`, `allowed_hosts`, `max_body`, `queue_size` and
+`log_raw` apply to the UDP socket as well; the rest are HTTP only.
+
+#### port
+
+The port to listen on. Ports below 1024 require root. Default is `80`.
+
+#### address
+
+The address to bind to. Use `localhost` when running behind a reverse proxy. Default is
+every interface.
+
+#### path
+
+Accept uploads on this path only. Any other path receives a 404. Default is every path.
+
+#### token
+
+Require this token, supplied as the query parameter `token`, the header `X-Auth-Token`,
+or a bearer token in `Authorization`. Most weather hardware cannot send one. Default is
+none.
+
+#### allowed_hosts
+
+Comma-separated addresses to accept uploads from. Default is anywhere.
+
+#### trust_proxy
+
+Take the client address from `X-Forwarded-For`. Use only with a proxy you control.
+Default is `False`.
+
+#### max_body
+
+The largest upload accepted, in bytes. Larger uploads receive a 413. Default is `65536`.
+
+#### socket_timeout
+
+How long an idle client may hold a connection, in seconds. Default is `20`.
+
+#### queue_size
+
+How many uploads may wait to be processed. Beyond this the oldest is dropped, with a
+warning. Default is `10`.
+
+#### log_raw
+
+Log every upload at debug level. Turn this on when a sensor is missing. Default is
+`False`.
+
+## Driver options
+
+#### driver
+
+The driver module. Set to `user.ultimatepush.driver`. Required. No default.
+
+#### protocols
+
+Which protocols to listen for. `auto` is every protocol that arrives over HTTP. Name
+them explicitly to add WeatherFlow, which requires a second socket, or to settle an
+upload that identifies nothing. Default is `auto`. See [Protocols](Protocols).
+
+#### model
+
+What reports call the station. Default is `UltimatePush`.
+
+#### infer_unknown
+
+What happens to fields the catalog does not cover. One of `off`, `series` or `all`.
+Default is `series`. See [Unknown fields](Unknown-fields).
+
+#### field_map_extensions
+
+A subsection mapping raw field names to WeeWX field names. Takes precedence over the
+catalog and over the station role. Default is empty. See [Field map](Field-map).
+
+#### report_file
+
+Where to write a report when a station sends something the driver cannot place. An
+empty value disables it. Default is
+`/var/tmp/weewx-ultimate-push-report.txt`.
+
+#### max_behind
+
+How many seconds behind the computer's clock a console's own timestamp may be and still
+be believed. Default is `3600`. See [The console's clock](#the-consoles-clock).
+
+#### max_ahead
+
+The same, for a console whose clock runs fast. Default is `60`.
+
+#### password
+
+Weather Underground only. Refuse uploads that do not present this as `PASSWORD`. This
+is the only protocol here whose hardware can carry a secret. Default is none.
+
+#### metric_wind
+
+Weather Underground metric dialect only. Whether its wind is kilometres per hour or
+metres per second, which cannot be determined from a payload. One of `kph` or `mps`.
+Default is `kph`. See [Protocols](Protocols).
+
+#### udp_port
+
+WeatherFlow only. The port to listen for broadcasts on. There is no reason to change
+it. Default is `50222`.
+
+#### override_file
+
+Where the settings the web interface writes are kept. Default is beside the console
+list.
+
+## The web interface
+
+A subsection of `[UltimatePush]`, enabled by the installer. See
+[Web interface](Web-interface) for the full list of options.
+
+```ini
+[UltimatePush]
+    [[web]]
+        enable = true
+        port = 8080
+        token = paste-a-long-random-string-here
+        # address = localhost
+        # allowed_hosts =
+```
+
+## Stations
+
+A subsection naming the consoles this driver answers to, and what each one may write.
+Required only when there is more than one console, or to keep a station's identity in
+`weewx.conf` rather than in the database. See [Stations](Stations).
+
+```ini
+[UltimatePush]
+    [[stations]]
+        [[[garden]]]
+            passkey = 3178AB6B42A759F51A5A4AD72E37F8DE
+        [[[roof]]]
+            passkey = 9A2B4C6D8E0F1A3B5C7D9E1F2A4B6C8D
+            role = extra
+            channel = 4
+```
+
+## The file the web interface writes
+
+Settings made in the web interface are kept in `ultimate-push-web.conf`, beside the
+console list, in the same format as `weewx.conf`. They are read on the next upload,
+without a restart. Anything set in `weewx.conf` takes precedence and is never written
+there.
+
+The file holds three kinds of entry:
+
+```ini
+[stations]
+    [[path:/E0rbpxexKCsb/report]]
+        path = /E0rbpxexKCsb/report
+        protocol = ecowitt
+        name = garden
+        role = main
+
+[columns]
+    outTemp = path:/E0rbpxexKCsb/report
+    extraTemp1 = path:/g0nTdxurjQd8/report
+```
+
+`[stations]` holds the stations the interface set up or accepted, keyed by identity.
+`[columns]` records which station fills which archive column, so that ownership
+survives a restart. Both are described in [Stations](Stations).
+
+Editing the file by hand works and is read on the next upload, but the interface
+rewrites the whole file the next time something changes in it, and comments added by
+hand do not survive that.
+
+## The console's clock
+
+Every upload carries `dateutc`, the time the console read its sensors. The driver uses
+it, so a reading belongs to the minute it was taken rather than the minute it arrived.
+
+This matters when an upload is delayed by a relay, a queue, or a network outage. A
+console with an internet connection keeps its clock by NTP, so a timestamp a few minutes
+old means the upload was slow rather than that the clock is wrong.
+
+The window is not symmetric. A reading can be delayed, so `max_behind` is generous. A
+reading cannot arrive before it was taken, so `max_ahead` only has to cover the drift
+between two clocks that are both roughly correct. Outside the window the driver reports
+it and uses the time the upload arrived:
+
+```
+WARNING user.ultimatepush.transport: Device time 2015-01-01 00:00:00 is 4255 days behind
+ours, past what max_behind allows. Using ours.
+```
+
+Whether a late reading then reaches the archive record it belongs to is handled by
+WeeWX. WeeWX 5.5 and later keep the LOOP packets and recompute the record; see
+`[StdLoopStore]` in the WeeWX reference. On older versions a packet from an interval
+that has already been written cannot be added to it, so `max_behind` is better set to
+something small, around `90`.
+
+## Common setups
+
+### On its own, on a local network
+
+The console posts directly to WeeWX.
+
+```ini
+[UltimatePush]
+    driver = user.ultimatepush.driver
+    port = 8000
+```
+
+Set the console's server to the WeeWX machine's address, port 8000, path `/`.
+
+### Behind a reverse proxy, reachable from outside
+
+The web server keeps port 443 and passes one path through. A path nobody can guess is
+the only secret most consoles can carry.
+
+```ini
+[UltimatePush]
+    driver = user.ultimatepush.driver
+    address = localhost
+    port = 8000
+    path = /a8f3c1e0/report
+    trust_proxy = true
+```
+
+nginx:
+
+```nginx
+location /a8f3c1e0/report {
+    proxy_pass http://127.0.0.1:8000;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+}
+```
+
+Caddy:
+
+```
+weather.example.com {
+    handle /a8f3c1e0/* {
+        reverse_proxy 127.0.0.1:8000
+    }
+}
+```
+
+Set the console's server to `weather.example.com`, port 443, path `/a8f3c1e0/report`.
+
+### Alongside a web server on the same machine
+
+No special configuration is required as long as the ports differ. WeeWX writes its
+reports to files, the web server serves them, and the driver listens on its own port.
+
+### Two stations, one machine
+
+WeeWX runs one driver per instance, so two stations means two instances, each with its
+own configuration file, database and port. See the WeeWX wiki article *Run multiple
+instances of WeeWX on one computer*.
+
+Two consoles reporting to one instance is a different arrangement and is supported. See
+[Stations](Stations).
+
+### A Tempest and an Ecowitt gateway together
+
+Two sockets, one loop. WeatherFlow is not included in `auto`, because it requires a
+port of its own.
+
+```ini
+[UltimatePush]
+    driver = user.ultimatepush.driver
+    port = 8000
+    protocols = ecowitt, weatherflow
+
+    [[stations]]
+        [[[garden]]]
+            passkey = 34A1B2C3D4E5F60718293A4B5C6D7E8F
+        [[[roof]]]
+            passkey = HB-00013030
+```
+
+A hub is identified by its serial number, which goes in `passkey` like any other
+identity.
+
+### One protocol, named
+
+An upload with nothing in it to say which protocol it uses is refused rather than read
+with whichever catalog happened to be first. Naming one settles it:
+
+```ini
+[UltimatePush]
+    protocols = wunderground
+```
+
+This is worth doing whenever the hardware is known. It removes a class of mistake and
+costs nothing.
+
+## Configuring the console
+
+### Ecowitt
+
+In **WS View Plus**: *Weather Services*, then page through to *Customized*.
+
+| Field | Value |
+|---|---|
+| Protocol Type | **Ecowitt** |
+| Server IP / Hostname | the machine running WeeWX |
+| Path | what you set as `path`, or `/` |
+| Port | what you set as `port` |
+| Upload Interval | 60 seconds is ample; 16 is the minimum |
+
+The same console also speaks Weather Underground, which is read as well but carries
+fewer fields. Nothing outside the Weather Underground field list reaches WeeWX that
+way, which on a current station means most of the sensors. Use Ecowitt unless something
+prevents it.
+
+### Everything else
+
+See [Installation](Installation) for Ambient, WeatherFlow, Acurite and LaCrosse.
+
+## Checking the configuration
+
+```
+python -m user.ultimatepush --port 8001
+```
+
+Point the console at port 8001 for one upload. See [Diagnostics](Diagnostics).

@@ -311,6 +311,16 @@ The first station declared is the one that writes. The second fills only the col
 nobody else has. Give it `role = extra` and a `channel`, in `weewx.conf` or in the web
 interface.
 
+## A console that was let in is still being refused
+
+Check that the identity in the settings file is the one the console sends. The
+interface takes it from the upload, so this only happens to a station written by hand.
+
+```
+WARNING user.ultimatepush.driver: An ecowitt upload from 192.168.1.51 names station
+'9A2B...', which is not one of this driver's consoles.
+```
+
 ## Setting up a station asks about columns that already hold readings
 
 That is the check working. Those readings came from an older console, another driver

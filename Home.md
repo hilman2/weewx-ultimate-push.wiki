@@ -1,8 +1,14 @@
 # weewx-ultimate-push
 
-A WeeWX driver for weather hardware that pushes its readings to a server rather than
-waiting to be polled. Six protocols share one port, an upload is recognised by what is
-in it, and roughly 900 raw field names are mapped.
+A WeeWX driver for more than one weather station at once.
+
+It started with hardware that pushes its readings instead of waiting to be polled. Six
+protocols share one port, an upload is recognised by what is in it, and roughly 900 raw
+field names are mapped.
+
+It also runs the drivers WeeWX ships with. A Vantage on a serial port and an Ecowitt
+gateway on the network are one station in one database, rather than two WeeWX
+instances.
 
 New here? [Installation](Installation) is twenty lines and ends with a working
 station.
@@ -13,7 +19,7 @@ for understanding the machine behind it. **Development** is for changing it.
 ## Using it
 
 - **[Installation](Installation)** — install, point the hardware at it, start
-- **[Hardware](Hardware)** — every device, and what it takes to reach it
+- **[Hardware](Hardware)** — every device that uploads, and what it takes to reach it
 - **[Web interface](Web-interface)** — see what a station sends, and place a field without a restart
 - **[Stations](Stations)** — setting one up, roles, and column ownership
 - **[Several stations](Several-stations)** — growing the file, and saying which reading comes from which station
@@ -58,7 +64,7 @@ Generated from the drivers installed here, so they cannot describe a version nob
 
 - **[Protocols](Protocols)** — what each protocol sends, and how they are told apart
 - **[Field map](Field-map)** — from raw field to database column
-- **[Sensors](Sensors)** — every field this driver knows, by sensor
+- **[Ecowitt sensors](Ecowitt-sensors)** — every raw field the Ecowitt catalog knows, by sensor
 - **[Unknown fields](Unknown-fields)** — what happens to a field the catalog misses
 - **[Catalogs](Catalogs)** — where the field names come from, and who decided their places
 - **[Architecture](Architecture)** — the modules, and why they are cut this way
@@ -73,12 +79,14 @@ Generated from the drivers installed here, so they cannot describe a version nob
 
 | | |
 |---|---|
-| Will it read my hardware? | [Hardware](Hardware), or [Protocols](Protocols) for what each protocol carries |
+| Will it read my hardware? | [Hardware](Hardware) for hardware that uploads, [Hosted hardware](Hosted-hardware) for hardware on a cable |
+| How do I set up my particular hardware? | its own page, under the two lists below |
 | Nothing arrives | [Troubleshooting](Troubleshooting) |
 | A sensor is missing from my reports | [Troubleshooting](Troubleshooting), then [Field map](Field-map) |
 | A reading is out by a factor | [Troubleshooting](Troubleshooting) |
-| Where does `tf_ch1` go? | [Field map](Field-map), and [Sensors](Sensors) for the full list |
+| Where does `tf_ch1` go? | [Field map](Field-map), and [Ecowitt sensors](Ecowitt-sensors) for the full list |
 | The driver says it cannot place a field | [Unknown fields](Unknown-fields), then [Reporting a new sensor](New-sensors) |
-| I have a second console | [Stations](Stations) |
+| I have a second console | [Several stations](Several-stations) |
+| My station is on a cable, not the network | [Hosted hardware](Hosted-hardware) |
 | A reading vanishes at the archive interval | [Database columns](Database-columns) |
 | This port is on the internet | [Keeping strangers out](Security) |

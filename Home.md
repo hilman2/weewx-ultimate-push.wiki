@@ -16,6 +16,7 @@ for understanding the machine behind it. **Development** is for changing it.
 - **[Hardware](Hardware)** — every device, and what it takes to reach it
 - **[Web interface](Web-interface)** — see what a station sends, and place a field without a restart
 - **[Stations](Stations)** — setting one up, roles, and column ownership
+- **[Hosted hardware](Hosted-hardware)** — a Vantage or a USB console beside the stations that upload
 - **[Database columns](Database-columns)** — which columns a station needs, and how to add them
 - **[Configuration](Configuration)** — every option, with worked examples
 - **[Diagnostics](Diagnostics)** — one command that answers most questions

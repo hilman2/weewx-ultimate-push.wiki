@@ -6,6 +6,7 @@
 * [Hardware](Hardware)
 * [Web interface](Web-interface)
 * [Stations](Stations)
+* [Hosted hardware](Hosted-hardware)
 * [Database columns](Database-columns)
 * [Configuration](Configuration)
 * [Diagnostics](Diagnostics)

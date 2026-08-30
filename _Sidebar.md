@@ -1,27 +1,29 @@
-### Getting started
-
 * [Home](Home)
+
+### Using it
+
 * [Installation](Installation)
-* [Protocols](Protocols)
-* [Configuration](Configuration)
-* [Diagnostics](Diagnostics)
-* [Web interface](Web-interface)
-
-### Placing readings
-
-* [Field map](Field-map)
 * [Hardware](Hardware)
-* [Sensors](Sensors)
-* [Unknown fields](Unknown-fields)
+* [Web interface](Web-interface)
 * [Stations](Stations)
 * [Database columns](Database-columns)
-
-### When something is missing
-
-* [Reporting a new sensor](New-sensors)
+* [Configuration](Configuration)
+* [Diagnostics](Diagnostics)
 * [Troubleshooting](Troubleshooting)
-
-### Other
-
 * [Keeping strangers out](Security)
+* [Reporting a new sensor](New-sensors)
+
+### How it works
+
+* [Protocols](Protocols)
+* [Field map](Field-map)
+* [Sensors](Sensors)
+* [Unknown fields](Unknown-fields)
+* [Catalogs](Catalogs)
+* [Architecture](Architecture)
+
+### Development
+
+* [Contributing](Contributing)
+* [Conventions](Conventions)
 * [Development](Development)

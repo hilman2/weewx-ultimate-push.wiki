@@ -1,70 +1,53 @@
 # weewx-ultimate-push
 
 A WeeWX driver for weather hardware that pushes its readings to a server rather than
-waiting to be polled.
+waiting to be polled. Six protocols share one port, an upload is recognised by what is
+in it, and roughly 900 raw field names are mapped.
 
-## Getting started
+New here? [Installation](Installation) is twenty lines and ends with a working
+station.
+
+The wiki is in three parts. **Using it** is for running a station. **How it works** is
+for understanding the machine behind it. **Development** is for changing it.
+
+## Using it
 
 - **[Installation](Installation)** — install, point the hardware at it, start
-- **[Protocols](Protocols)** — what each protocol sends, and how they are told apart
-- **[Configuration](Configuration)** — every option, with worked examples
-- **[Diagnostics](Diagnostics)** — one command that answers most questions
-- **[Web interface](Web-interface)** — see what a station sends, and place a field without a restart
-
-## How readings are placed
-
-- **[Field map](Field-map)** — from raw field to database column
 - **[Hardware](Hardware)** — every device, and what it takes to reach it
-- **[Sensors](Sensors)** — every field this driver knows, by sensor
-- **[Unknown fields](Unknown-fields)** — what happens to a field the catalog misses
+- **[Web interface](Web-interface)** — see what a station sends, and place a field without a restart
 - **[Stations](Stations)** — setting one up, roles, and column ownership
 - **[Database columns](Database-columns)** — which columns a station needs, and how to add them
-
-## When something is missing
-
-- **[Reporting a new sensor](New-sensors)** — exactly what to send
+- **[Configuration](Configuration)** — every option, with worked examples
+- **[Diagnostics](Diagnostics)** — one command that answers most questions
 - **[Troubleshooting](Troubleshooting)** — symptoms and what they mean
-
-## Other
-
 - **[Keeping strangers out](Security)** — path, token, addresses, TLS
-- **[Development](Development)** — layout, tests, rebuilding a catalog
-
-## Supported hardware
-
-Six protocols:
-
-| Protocol | Hardware |
-|---|---|
-| Ecowitt | GW1000, GW1100, GW1200, GW2000, GW3000, HP2551, HP2561, WS3800, WS3900, WS3910, WN1980, Froggit, Misol |
-| Weather Underground | Fine Offset Observer, Ambient WS-1000, Sainlogic, any console set to *Wunderground*, Meteobridge, most weather software |
-| Ambient Weather | WS-2902, WS-5000, WS-1965 and the rest of the range |
-| WeatherFlow | Tempest, AIR, SKY |
-| Acurite | smartHUB, Access |
-| LaCrosse | LW301, LW302 |
-
-They share one port. Which protocol sent an upload is determined from its content, and
-each receives the response its own firmware expects.
-
-Approximately 900 raw field names are mapped. On the Ecowitt side this covers the WH31,
-WN34, WN35, WH40, WH41, WH43, WH45, WH46, WH51, WH52, WH55, WH57, WH65, WH68, WN20,
-WN38, WS68, WS80, WS85, WS90 and LDS01; on the Ambient side the whole range, including
-the AQIN air quality module and the relays; and everything the consoles report about
-themselves.
+- **[Reporting a new sensor](New-sensors)** — exactly what to send
 
 ## How it works
 
-The station posts or broadcasts its readings. The driver determines which protocol was
-used, converts each raw field name into a WeeWX field using that protocol's catalog,
-writes the packet, and reports to WeeWX which unit each new field is in.
+- **[Protocols](Protocols)** — what each protocol sends, and how they are told apart
+- **[Field map](Field-map)** — from raw field to database column
+- **[Sensors](Sensors)** — every field this driver knows, by sensor
+- **[Unknown fields](Unknown-fields)** — what happens to a field the catalog misses
+- **[Catalogs](Catalogs)** — where the field names come from, and who decided their places
+- **[Architecture](Architecture)** — the modules, and why they are cut this way
 
-Fields the catalog does not cover are examined rather than dropped. A field that
-continues a known series is placed automatically; a field that is merely recognisable
-by name is reported. Fields whose placement the hardware does not settle — a WN34 that
-might be in a raised bed or in a pool, an Acurite tower that might be anywhere — wait
-until you say where they go.
+## Development
 
-With more than one station, three further rules apply: exactly one station is the main
-station, a column belongs to whichever station fills it first, and a column that
-already holds readings is not written into without confirmation. See
-[Stations](Stations).
+- **[Contributing](Contributing)** — what helps, and what a pull request needs
+- **[Conventions](Conventions)** — formatting, types, comments, documentation, commits
+- **[Development](Development)** — the source, the tests, the tools, releasing
+
+## Which page answers which question
+
+| | |
+|---|---|
+| Will it read my hardware? | [Hardware](Hardware), or [Protocols](Protocols) for what each protocol carries |
+| Nothing arrives | [Troubleshooting](Troubleshooting) |
+| A sensor is missing from my reports | [Troubleshooting](Troubleshooting), then [Field map](Field-map) |
+| A reading is out by a factor | [Troubleshooting](Troubleshooting) |
+| Where does `tf_ch1` go? | [Field map](Field-map), and [Sensors](Sensors) for the full list |
+| The driver says it cannot place a field | [Unknown fields](Unknown-fields), then [Reporting a new sensor](New-sensors) |
+| I have a second console | [Stations](Stations) |
+| A reading vanishes at the archive interval | [Database columns](Database-columns) |
+| This port is on the internet | [Keeping strangers out](Security) |

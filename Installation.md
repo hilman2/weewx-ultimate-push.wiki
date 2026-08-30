@@ -12,7 +12,7 @@ There are no other requirements: no pip packages and no compiler.
 ## Install
 
 ```
-weectl extension install https://github.com/hilman2/weewx-ultimate-push/releases/latest/download/weewx-ultimate-push-0.13.0.zip
+weectl extension install https://github.com/hilman2/weewx-ultimate-push/releases/latest/download/weewx-ultimate-push.zip
 sudo systemctl restart weewx
 ```
 
@@ -148,6 +148,8 @@ suits four of the six protocols. WeatherFlow requires none of this. LaCrosse req
 the protocols you enabled.
 
 ## Upgrade
+
+The install command again. It always fetches the newest release:
 
 ```
 weectl extension install https://github.com/hilman2/weewx-ultimate-push/releases/latest/download/weewx-ultimate-push.zip

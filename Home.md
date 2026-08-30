@@ -16,6 +16,7 @@ for understanding the machine behind it. **Development** is for changing it.
 - **[Hardware](Hardware)** — every device, and what it takes to reach it
 - **[Web interface](Web-interface)** — see what a station sends, and place a field without a restart
 - **[Stations](Stations)** — setting one up, roles, and column ownership
+- **[Several stations](Several-stations)** — growing the file, and saying which reading comes from which station
 - **[Hosted hardware](Hosted-hardware)** — a Vantage or a USB console beside the stations that upload
 - **[Database columns](Database-columns)** — which columns a station needs, and how to add them
 - **[Configuration](Configuration)** — every option, with worked examples
@@ -23,6 +24,35 @@ for understanding the machine behind it. **Development** is for changing it.
 - **[Troubleshooting](Troubleshooting)** — symptoms and what they mean
 - **[Keeping strangers out](Security)** — path, token, addresses, TLS
 - **[Reporting a new sensor](New-sensors)** — exactly what to send
+
+## One page per protocol
+
+Setting each kind up by hand, with everything that is only its own.
+
+- **[Acurite](Protocol-Acurite)**
+- **[Ambient](Protocol-Ambient)**
+- **[Ecowitt](Protocol-Ecowitt)**
+- **[Lacrosse](Protocol-Lacrosse)**
+- **[Weatherflow](Protocol-Weatherflow)**
+- **[Wunderground](Protocol-Wunderground)**
+
+## One page per driver this machine can read
+
+Generated from the drivers installed here, so they cannot describe a version nobody has.
+
+- **[AcuRite](Driver-AcuRite)**
+- **[CC3000](Driver-CC3000.md)**
+- **[FineOffsetUSB](Driver-FineOffsetUSB)**
+- **[Simulator](Driver-Simulator)**
+- **[TE923](Driver-TE923.md)**
+- **[Ultimeter](Driver-Ultimeter)**
+- **[Vantage](Driver-Vantage)**
+- **[WMR100](Driver-WMR100.md)**
+- **[WMR300](Driver-WMR300.md)**
+- **[WMR9x8](Driver-WMR9x8.md)**
+- **[WS1](Driver-WS1.md)**
+- **[WS23xx](Driver-WS23xx.md)**
+- **[WS28xx](Driver-WS28xx.md)**
 
 ## How it works
 

@@ -24,6 +24,7 @@ for understanding the machine behind it. **Development** is for changing it.
 - **[Stations](Stations)** — setting one up, roles, and column ownership
 - **[Several stations](Several-stations)** — growing the file, and saying which reading comes from which station
 - **[Hosted hardware](Hosted-hardware)** — a Vantage or a USB console beside the stations that upload
+- **[Sensors this driver asks](Polled-sources)** — a PurpleAir and anything else with a local API
 - **[Database columns](Database-columns)** — which columns a station needs, and how to add them
 - **[Configuration](Configuration)** — every option, with worked examples
 - **[Diagnostics](Diagnostics)** — one command that answers most questions
@@ -39,6 +40,8 @@ Setting each kind up by hand, with everything that is only its own.
 - **[Ambient](Protocol-Ambient)**
 - **[Ecowitt](Protocol-Ecowitt)**
 - **[Lacrosse](Protocol-Lacrosse)**
+- **[PurpleAir](Protocol-Purpleair)**
+- **[rtl_433](Protocol-Rtl433.md)** — cheap radio sensors, with an RTL-SDR stick
 - **[Weatherflow](Protocol-Weatherflow)**
 - **[Wunderground](Protocol-Wunderground)**
 
@@ -87,6 +90,8 @@ Generated from the drivers installed here, so they cannot describe a version nob
 | Where does `tf_ch1` go? | [Field map](Field-map), and [Ecowitt sensors](Ecowitt-sensors) for the full list |
 | The driver says it cannot place a field | [Unknown fields](Unknown-fields), then [Reporting a new sensor](New-sensors) |
 | I have a second console | [Several stations](Several-stations) |
+| I have an air quality sensor | [Sensors this driver asks](Polled-sources) |
+| I have cheap 433 MHz sensors | [rtl_433](Protocol-Rtl433.md) |
 | My station is on a cable, not the network | [Hosted hardware](Hosted-hardware) |
 | A reading vanishes at the archive interval | [Database columns](Database-columns) |
 | This port is on the internet | [Keeping strangers out](Security) |

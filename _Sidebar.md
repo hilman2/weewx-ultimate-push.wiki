@@ -8,6 +8,7 @@
 * [Stations](Stations)
 * [Several stations](Several-stations)
 * [Hosted hardware](Hosted-hardware)
+* [Sensors this driver asks](Polled-sources)
 * [Database columns](Database-columns)
 * [Configuration](Configuration)
 * [Diagnostics](Diagnostics)
@@ -21,6 +22,8 @@
 * [Ambient](Protocol-Ambient)
 * [Ecowitt](Protocol-Ecowitt)
 * [Lacrosse](Protocol-Lacrosse)
+* [PurpleAir](Protocol-Purpleair)
+* [rtl_433](Protocol-Rtl433)
 * [Weatherflow](Protocol-Weatherflow)
 * [Wunderground](Protocol-Wunderground)
 

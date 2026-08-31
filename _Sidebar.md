@@ -22,6 +22,8 @@
 * [Davis AirLink](Protocol-Airlink)
 * [Ambient](Protocol-Ambient)
 * [Ecowitt](Protocol-Ecowitt)
+* [Ecowitt gateway API](Protocol-Ecowitt-gateway)
+* [Home Assistant](Protocol-Homeassistant)
 * [Lacrosse](Protocol-Lacrosse)
 * [PurpleAir](Protocol-Purpleair)
 * [rtl_433](Protocol-Rtl433)

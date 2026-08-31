@@ -23,6 +23,7 @@
 * [Ambient](Protocol-Ambient)
 * [Ecowitt](Protocol-Ecowitt)
 * [Ecowitt gateway API](Protocol-Ecowitt-gateway)
+* [Ambient Weather (ambientweather.net)](Protocol-Ambient-cloud)
 * [Home Assistant](Protocol-Homeassistant)
 * [Lacrosse](Protocol-Lacrosse)
 * [PurpleAir](Protocol-Purpleair)

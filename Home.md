@@ -39,6 +39,7 @@ Setting each kind up by hand, with everything that is only its own.
 - **[Acurite](Protocol-Acurite)**
 - **[Davis AirLink](Protocol-Airlink)**
 - **[Ambient](Protocol-Ambient)**
+- **[Ambient Weather (ambientweather.net)](Protocol-Ambient-cloud)** — the same hardware read back from the account it uploads to
 - **[Ecowitt](Protocol-Ecowitt)**
 - **[Ecowitt gateway API](Protocol-Ecowitt-gateway)** — the same hardware asked rather than pointed, with nothing set on the console
 - **[Home Assistant](Protocol-Homeassistant)** — anything Home Assistant can read
@@ -96,6 +97,7 @@ Generated from the drivers installed here, so they cannot describe a version nob
 | I have an air quality sensor | [Sensors this driver asks](Polled-sources) |
 | I have cheap 433 MHz sensors | [rtl_433](Protocol-Rtl433.md) |
 | My sensor is already in Home Assistant | [Home Assistant](Protocol-Homeassistant) |
+| My Ambient console cannot be pointed here | [Ambient Weather (ambientweather.net)](Protocol-Ambient-cloud) |
 | My station is on a cable, not the network | [Hosted hardware](Hosted-hardware) |
 | A reading vanishes at the archive interval | [Database columns](Database-columns) |
 | This port is on the internet | [Keeping strangers out](Security) |

@@ -81,9 +81,24 @@ also omits the information that matters most: whether the column is already in u
 The interface shows, for each raw field, what arrived, its last value, where it would be
 written, whether a column exists, and how many earlier values that column holds.
 
+## Moving around it
+
+The top bar has four views. **Stations** is where the work is done, one station at a
+time. **Field map** puts every station's readings on one page. **weewx.conf** is the
+configuration file itself. **Checklist** is what is still in the way, with a count
+beside it.
+
+A strip under the top bar repeats that count on every view. A station that is uploading
+happily looks healthy on its own page, and the reason none of it is being recorded can
+be a console two entries down the list being turned away.
+
+Stations is a list on the left and one station on the right. Everything under that
+station's tabs is about the station you picked, so a tab means the same thing wherever
+you reached it from.
+
 ## The checklist
 
-![The setup checklist, with six stations on five protocols](https://raw.githubusercontent.com/hilman2/weewx-ultimate-push/main/docs/img/01-setup.png)
+![The checklist, with what is still outstanding](https://raw.githubusercontent.com/hilman2/weewx-ultimate-push/main/docs/img/01-setup.png)
 
 Until a station is recording properly, the page opens on a checklist of what still
 stands in the way. It has no step numbers and no fixed order: it determines what is
@@ -101,18 +116,29 @@ true each time it is loaded.
 Once everything is resolved the checklist stops asking and remains as a status page. A
 console that appears a year later puts its step back at the top.
 
-## The tabs
+### Setting up a station
 
-### Setup
+![Choosing the hardware, the first of the two steps](https://raw.githubusercontent.com/hilman2/weewx-ultimate-push/main/docs/img/04-add-station.png)
 
-![Setting up a station](https://raw.githubusercontent.com/hilman2/weewx-ultimate-push/main/docs/img/04-add-station.png)
+**Add** above the station list opens this. It is two steps, because the list of
+hardware and the form for one of them do not fit on a screen together.
 
-The checklist above, and the form for setting up a station. One form for every kind of
-station, grouped by what you have to do: point the console at this machine, let this
-machine read a driver, or change something on the network and wait for the station to
-turn up. Selecting a role is part of that form: the first station is the main station,
-and every station after it is offered as an extra sensor. See [Stations](Stations)
-and [Hosted hardware](Hosted-hardware).
+**Choose the hardware.** Every kind of station this driver knows, in three groups by
+what you have to do: point the console at this machine, let this machine read a driver,
+or change something on the network and wait for the station to turn up. Each entry names
+the models it covers, and the search box reads those as well as the names, so somebody
+holding a GW1100 does not have to know that this driver calls it Ecowitt. The list
+scrolls inside itself, and the rest of the checklist stays where it is.
+
+![The second step, with the form for the hardware you chose](https://raw.githubusercontent.com/hilman2/weewx-ultimate-push/main/docs/img/07-set-it-up.png)
+
+**Set it up.** The list goes away and the form takes its place. Above it is the way
+back, carrying the name of what you chose, so there is no guessing which hardware the
+form belongs to. Going back keeps what you searched for.
+
+Selecting a role is part of that form: the first station is the main station, and every
+station after it is offered as an extra sensor. See [Stations](Stations) and
+[Hosted hardware](Hosted-hardware).
 
 A console this driver can hand something to is named first, and the settings to type
 into it appear once it has been. What it is given differs by hardware: an upload path,
@@ -130,34 +156,42 @@ not there is a message rather than an entry to take out again, and it starts at 
 without a restart. A protocol this driver is not listening for is listed too, greyed,
 with what switching it on takes.
 
-### Stations
+## Stations
 
-![The stations tab](https://raw.githubusercontent.com/hilman2/weewx-ultimate-push/main/docs/img/02-stations.png)
+![The station list and one station's readings](https://raw.githubusercontent.com/hilman2/weewx-ultimate-push/main/docs/img/02-stations.png)
 
-Every station the driver knows, including stations set up but never heard from, and
-stations declared in `weewx.conf`. Each entry is collapsed and opens to show:
+The list on the left holds every station the driver knows, in the order you meet them:
 
-- The console settings for that station, with its own upload path. The checklist shows
-  these once and then stops; a console that has to be set up again a year later needs
-  them again.
-- Which archive columns the station fills, and a button to release them.
-- The station's name, role and channel, and a button to remove it.
+- **Being refused.** A console uploading into nothing because the driver does not know
+  it. Selecting it shows what it last sent, which is what tells your own new console
+  apart from a stranger's, and the buttons to let it in or dismiss it.
+- **Recording.** Stations that are being written to the archive, with what each is for,
+  how many readings it sends, and when it was last heard.
+- **Set up, not heard yet.** Named here and still silent. Its console settings are on
+  its Console tab.
+
+Selecting a station keeps the tab you were on, so two stations' raw uploads can be
+compared without going back through the same tab each time.
+
+### Console
+
+The console settings for that station, with its own upload path. The checklist shows
+these once and then stops; a console that has to be set up again a year later needs
+them again. Also the station's name, role and channel, which archive columns it fills
+with a button to release them, and a button to remove it.
 
 A station this driver reads rather than waits for shows its driver's settings here
-instead of console settings, with buttons to reopen it, make it the archive station, or
-remove it. See [Hosted hardware](Hosted-hardware).
+instead, with buttons to reopen it, make it the archive station, or remove it. See
+[Hosted hardware](Hosted-hardware).
 
 Stations declared in `weewx.conf` are shown but not editable, and say so. The console
 adopted as the first one ever heard is shown but has no settings to change, because it
 is named in no file.
 
-### Fields
+### Readings
 
-![The fields tab](https://raw.githubusercontent.com/hilman2/weewx-ultimate-push/main/docs/img/03-fields.png)
-
-Every station at once, one block each, collapsible. Not one page per station: the
-question is not what a given station sends, it is which station fills `outTemp`, and
-that answer is spread across two pages if each station has its own.
+Every raw field this station has sent, its last value, where it is written, and whether
+a column exists for it.
 
 The selector in each row offers the WeeWX fields that measure the same thing first,
 then everything else, then `nowhere`, then a field of your own. Numbered families run
@@ -176,33 +210,124 @@ on the next upload.
 
 ### Raw uploads
 
-The last twenty uploads per station, newest first, with a copy button. Anything that
-names the station is redacted, so they are safe to attach to an issue. This replaces
-enabling `log_raw` and watching the log.
+The last twenty uploads from this station, newest first, with a copy button. Anything
+that names the station is redacted, so they are safe to attach to an issue. This
+replaces enabling `log_raw` and watching the log.
 
-### Database columns
+### Columns
 
-![The database columns tab](https://raw.githubusercontent.com/hilman2/weewx-ultimate-push/main/docs/img/06-columns.png)
+![Which readings have no column yet](https://raw.githubusercontent.com/hilman2/weewx-ultimate-push/main/docs/img/06-columns.png)
 
-Which readings have nowhere to be written, with the `weectl database add-column`
-commands, and the same check the Fields tab uses. The archive table is also checked for
-what it already holds. That check is one pass over the table, so it runs when the page
-is first opened rather than on every load.
+Which of this station's readings have nowhere to be written, with the `weectl database
+add-column` commands. The archive table is also checked for what it already holds. That
+check is one pass over the table, so it runs when you first open the tab rather than on
+every load.
 
-## Where the settings are written
+## The field map
 
-Not to `weewx.conf`, for three reasons that concern the file rather than the interface.
-WeeWX is running from it, so a change written there has no effect until a restart, and a
-driver cannot restart the engine it is part of. Under a package installation the file is
-owned by root while the driver runs as the `weewx` user. And it is your file, with your
-comments in it.
+![Every station's readings on one page](https://raw.githubusercontent.com/hilman2/weewx-ultimate-push/main/docs/img/03-fields.png)
+
+Every station at once, one block each, collapsible. The same rows as a station's
+Readings tab, for the question a single station cannot answer: not what a given station
+sends, but which station fills `outTemp`. With a station per page that answer is spread
+over two pages, neither of which shows the collision that matters.
+
+## weewx.conf
+
+![weewx.conf as a table, with one setting the engine has not read yet](https://raw.githubusercontent.com/hilman2/weewx-ultimate-push/main/docs/img/08-weewx-conf.png)
+
+The whole configuration file, section by section, with the comment above each setting
+beside it. `[Station]`, `[StdReport]` and every skin under it, `[StdWXCalculate]`, the
+stanza of every service you run. Most of it belongs to WeeWX rather than to this driver,
+and today the only way to read it is an ssh session.
+
+Section headings are written the way the file writes them, `[[Defaults]]` and
+`[[[[Groups]]]]`, so that what you read here is what you look for if you do open the
+file. The filter matches a section, a setting, a value or a comment. Sections fold, and
+a filter unfolds whatever it found.
+
+A change takes effect when WeeWX restarts. The engine read the file at startup, and a
+driver cannot restart the engine it is part of. Every setting the file and the running
+engine now disagree about is marked, and the row says what the engine has until then.
+
+Values are written the way the file writes them: several values separated by commas are
+a list, and a value with a comma of its own is quoted. `location = "Berlin, Germany"` is
+one string and shows its quotes for that reason. A value with a `#` in it is refused
+unless it is quoted, because everything after an unquoted one is a comment.
+
+**Adding.** *Add a setting* on a section heading puts a new one in that section, and
+refuses a name the section already has. *Add a section* takes the whole heading path,
+one heading per line, and the section above the last one has to exist already. Changing
+and adding are separate for one reason: a typed name that is not in the file is nearly
+always a typo, and a typo written to `weewx.conf` is a setting that looks set and does
+nothing.
+
+**Removing** a section that holds settings asks twice, with the count in the question.
+
+### A file this driver cannot write
+
+Under a package installation `weewx.conf` belongs to root while WeeWX runs as the
+`weewx` user, so the page can read the file and not change it. It says so above the
+table, and every row offers the line with its headings, ready to paste into the file:
+
+```ini
+[StdReport]
+    [[Defaults]]
+        [[[Units]]]
+            [[[[Groups]]]]
+                group_altitude = meter
+```
+
+To change it from here instead, give the file to the user WeeWX runs as:
+
+```
+sudo chown weewx /etc/weewx/weewx.conf
+```
+
+The directory it is in stays root's. That is enough, because the file is filled in
+place where the directory cannot be written. What it means is that anybody holding the
+token can change `weewx.conf`, which is the same access `weectl` gives from a terminal
+and a larger thing than placing a field. On a network you do not trust, leave it.
+
+### Settings that are not shown
+
+A setting whose name says it holds a secret — `password`, `token`, `api_key` and the
+like — is listed with an empty box rather than its value. The interface is HTTP, so
+anything it shows travels in the clear over whatever is in between, and a database
+password does not need to. Typing a new value replaces it; an empty box changes nothing.
+
+### What a write does to the file
+
+Comments, quoting and layout survive, because the file is read and one value changed in
+it rather than being rebuilt. What the file said before the most recent change from this
+page is kept beside it as `weewx.conf.before-web-edit`, overwritten each time.
+
+The first write indents the blank lines inside a section, which is how `configobj`
+writes them. Nothing else in the file moves.
+
+Where the directory can be written, the file is replaced rather than filled: the new one
+is written beside it and moved into place, so a power cut leaves the old file rather than
+half of a new one. It keeps its mode and takes the owner WeeWX runs as. Where the
+directory belongs to somebody else, the file is filled in place instead, and a power cut
+in the middle of that leaves it short. The backup is what puts it back.
+
+The file is read again immediately before every write, so an edit made in a terminal
+between two changes here is carried over rather than overwritten.
+
+## Where the driver's own settings are written
+
+Not to `weewx.conf`, for two reasons that concern the timing rather than the file. WeeWX
+is running from it, so a placement written there has no effect until a restart, and a
+field map has to take effect on the next upload. And a field map is this driver's, while
+`weewx.conf` is yours.
 
 Settings the interface changes are written to `ultimate-push-web.conf`, beside the
 console list, in the same format as `weewx.conf`. They are read on the next upload,
 without a restart.
 
 Anything that does require a restart — the port, `protocols`, `path` — is displayed as a
-block to copy rather than written.
+block to copy rather than written. The weewx.conf view above will write those, with the
+restart that they cost.
 
 The file holds three kinds of entry:
 
@@ -409,5 +534,7 @@ displayed; running them is yours.
 memory and is lost on restart. The database holds the readings; this holds what happened
 to them on the way in.
 
-**Change the port, the protocols or the path.** Those define the socket, which is
-created once at startup. The interface displays the block to paste.
+**Put a change to the port, the protocols or the path into effect.** Those define the
+socket, which is created once at startup. They can be written to `weewx.conf` from the
+weewx.conf view, and they apply at the next restart like anything else there. The
+driver's own pages display the block to paste instead.
